@@ -53,10 +53,10 @@ function aws.request_json(config, service, target, body)
         follow_redirects = false,
         headers = aws.sign_json(config, service, target, body, timestamp),
     })
-    if not response:ok() then
-        return nil, response:status(), response:text()
+    if not response.ok then
+        return nil, response.status, response:text()
     end
-    return response:json(), response:status()
+    return response:json(), response.status
 end
 
 function aws.dynamodb_get_item(config, body)
