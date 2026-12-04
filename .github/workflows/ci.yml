@@ -1,0 +1,26 @@
+name: AWS JSON client
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  signatures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: aws
+      - uses: actions/checkout@v7
+        with:
+          repository: flying-dice/neoc
+          ref: c709e477fd2517ffd7cca6fd6ed8b6cec4658f84
+          submodules: recursive
+          path: neoc
+      - run: cargo build --locked -p neoc
+        working-directory: neoc
+      - run: ../neoc/target/debug/neoc run aws.test.lua --no-prompt
+        working-directory: aws

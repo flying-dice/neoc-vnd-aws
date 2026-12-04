@@ -1,0 +1,1 @@
+{ "allow": ["lib:http", "lib:chrono", "lib:hash", "lib:hmac", "lib:hex", "lib:test"] }
