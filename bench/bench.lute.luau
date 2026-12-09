@@ -83,9 +83,11 @@ local base = workloads.start(process)
 local config = workloads.config(base)
 local sizes = workloads.sizes
 
+local signing = workloads.sign_config()
+
 local function sign(body: string)
 	return function()
-		return sign_json(config, "dynamodb", "DynamoDB_20120810.PutItem", body, workloads.timestamp).authorization
+		return sign_json(signing, "dynamodb", "DynamoDB_20120810.PutItem", body, workloads.timestamp).authorization
 	end
 end
 

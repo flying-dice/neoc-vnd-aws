@@ -38,6 +38,12 @@ function workloads.config(base: string)
 	}
 end
 
+-- The config signing alone is timed with: a fixed endpoint, since the host (and its port) is part of what is signed and
+-- each side's loopback server has a port of its own.
+function workloads.sign_config()
+	return workloads.config("http://127.0.0.1:8000")
+end
+
 -- What a side reports for a reply, identical on every side that read it right: the harness compares the text of both
 -- sides. A reply that is not right is an error here, so that two sides that are both wrong can never agree.
 function workloads.verdict(name: string, reply: any): string
