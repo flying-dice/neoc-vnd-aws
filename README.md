@@ -61,9 +61,9 @@ curl -fsSLO "$u/$a" && curl -fsSLO "$u/$a.sha256" && shasum -a 256 -c "$a.sha256
 Nothing is unpacked unless both downloads succeed and `shasum` prints `OK`. Alias the library in your project's
 `.luaurc` (`{ "aliases": { "aws": "./native/aws" } }`), require it as `require("@aws")`, and grant it by its library name,
 in the project's `neoc.json` (`{ "allow": ["aws"] }`) or on the command line: `neoc run --allow aws main.luau`. The older
-bare-name lookup (`require("aws")` with `LUA_CPATH`) still works in v0.3.1 but is deprecated and retired after it. Don't
+bare-name lookup (`require("aws")` with `LUA_CPATH`) still works in v0.3.2 but is deprecated and retired after it. Don't
 commit `native/`. Native modules aren't supported on Windows. [NeoC's native-modules guide for
-v0.3.1](https://github.com/flying-dice/neoc/blob/v0.3.1/_docs/native-modules/neoc.md) has the rest.
+v0.3.2](https://github.com/flying-dice/neoc/blob/v0.3.2/_docs/native-modules/neoc.md) has the rest.
 
 **What the grant means.** A native library has the process's full power: a script that holds `aws` can do anything the
 process can, and reach any host the machine can (the module has no host allow-list of its own). Give the grant only to
@@ -122,7 +122,7 @@ end
 A request is **blocking**: a native module cannot yield, so a call blocks the script until the response is complete or
 `timeout` passes (connecting is bounded by 10 s, and the body is read whole, 64 MiB at most). Other coroutines of the same
 script do not run meanwhile. Requests run on a runtime of the module's own (two threads, started on the first call), over
-[`neoc-net`](https://github.com/flying-dice/neoc/tree/v0.3.1/crates/neoc-net), the client under `@neoc/http`; a Lua state
+[`neoc-net`](https://github.com/flying-dice/neoc/tree/v0.3.2/crates/neoc-net), the client under `@neoc/http`; a Lua state
 keeps its idle connections for reuse.
 
 **Credentials.** Pass them by injection (an environment variable the app reads, a secret store): the module reads none
@@ -162,7 +162,7 @@ client's releases, and **their assets stay as they are**; a native release never
 
 1. Make sure CI is green on `main` (`kit doctor --strict`, the spec with the bench, both coverage gates and the unit benches).
 2. Rehearse the packaging, which publishes nothing: run the `Release` workflow by hand against `main` (`workflow_dispatch`).
-   It builds the library for Linux x86-64 and arm64 and macOS arm64 and x86-64, checks each with NeoC v0.3.1's `neoc`, and
+   It builds the library for Linux x86-64 and arm64 and macOS arm64 and x86-64, checks each with NeoC v0.3.2's `neoc`, and
    specs each unpacked archive.
 3. Tag `v0.2.0` (`git tag v0.2.0 && git push origin v0.2.0`). The workflow attaches
    `neoc-aws-0.2.0-<target>.tar.gz` and its `.sha256` for each target to the GitHub release.
@@ -215,7 +215,7 @@ or WSL with Docker, and a cache volume of this module's own:
 
 ```sh
 kit() { docker run --rm -v "$PWD:/work" -v neoc-aws-kit-cache:/cache -e LUTE=/lute -v /path/to/lute-1.0.0:/lute:ro \
-        ghcr.io/flying-dice/neoc-module-kit:0.3.1 "$@"; }
+        ghcr.io/flying-dice/neoc-module-kit:0.3.2 "$@"; }
 kit doctor --strict             # the pins and the DRY rules, as CI checks them; builds nothing
 kit spec                        # bench against the Lute reference, then every feature against the built library
 kit spec --coverage --no-bench  # feature coverage, through the features alone
@@ -232,10 +232,10 @@ clone), linked for Claude Code from `.claude/skills/`: [neoc-module-dev](.agents
 
 ## NeoC version
 
-This module builds against NeoC v0.3.1, pinned in four places that the kit refuses to see differ: `neoc-module` and
-`neoc-module-spec` in `Cargo.toml` (`tag = "v0.3.1"`, locked in `Cargo.lock`; `neoc-net` is the same tag), `ci.yml`
-(`native-module-ci.yml@v0.3.1` with `neoc: 0.3.1`), `release.yml` (`native-module-release.yml@v0.3.1` with `neoc: 0.3.1`) and
-the kit image (`:0.3.1`). To move to a newer NeoC, change all of them together and run `cargo update -p neoc-module -p
+This module builds against NeoC v0.3.2, pinned in four places that the kit refuses to see differ: `neoc-module` and
+`neoc-module-spec` in `Cargo.toml` (`tag = "v0.3.2"`, locked in `Cargo.lock`; `neoc-net` is the same tag), `ci.yml`
+(`native-module-ci.yml@v0.3.2` with `neoc: 0.3.2`), `release.yml` (`native-module-release.yml@v0.3.2` with `neoc: 0.3.2`) and
+the kit image (`:0.3.2`). To move to a newer NeoC, change all of them together and run `cargo update -p neoc-module -p
 neoc-module-spec -p neoc-net`, then regenerate the declarations and run every check.
 
 ## Licence
