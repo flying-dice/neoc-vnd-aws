@@ -5,10 +5,10 @@
         "kit (linux/amd64)": "failure", 
         "kit (linux/arm64)": "failure", 
         "spec (aarch64-apple-darwin)": "success", 
-        "spec (x86_64-apple-darwin)": "failure"
+        "spec (x86_64-apple-darwin)": "success"
     }, 
-    "commit": "2501a01915664e55ff2d2165b969429786dd85f2", 
-    "run_number": 6, 
+    "commit": "c5b8ee3449f6c3c856be8c0dafd3721ac58c56b9", 
+    "run_number": 7, 
     "platforms": {
         "arm64": {
             "coverage": {
@@ -22,12 +22,12 @@
                 }
             }, 
             "timings": {
-                "sign_large": 2569.8765000000003, 
-                "sign_small": 14.245500000000002, 
-                "get_item": 250.81349999999998, 
-                "scan": 7783.1775
+                "sign_large": 2571.3309999999997, 
+                "get_item": 234.46, 
+                "sign_small": 14.2115, 
+                "scan": 8214.439
             }, 
-            "fingerprint": "06229300c7d0ef3d24cabf730892a07d5bc16d83ca1228cf976fbda3e79aa2ad"
+            "fingerprint": "62b91a13d71aaa53b903cd009242b97e2025fe1b1413ffa903e241b3671fed28"
         }, 
         "amd64": {
             "coverage": {
@@ -41,16 +41,16 @@
                 }
             }, 
             "timings": {
-                "sign_large": 793.3409999999999, 
-                "sign_small": 12.6665, 
-                "get_item": 206.684, 
-                "scan": 9578.5065
+                "sign_large": 611.528, 
+                "get_item": 88.638, 
+                "sign_small": 9.044500000000001, 
+                "scan": 5751.217499999999
             }, 
-            "fingerprint": "8fac6e6c86f0b06ed1e5d25ddf25af8195d77ff6915594c8c1d645cfb689549a"
+            "fingerprint": "e8ea97d4f3b7aa60d3e19398102a1d5c79181ad3fb5f2ae43e865fe10cbda2e5"
         }
     }, 
-    "run_id": 48291627175, 
+    "run_id": 48409482962, 
     "status": "failure", 
-    "runtime": "0.3.2", 
-    "date": "2026-12-09T11:27:53Z"
+    "runtime": "0.3.3", 
+    "date": "2026-12-09T21:28:15Z"
 }
